@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حل المنصة</title>
+<style>
+  :root {
+    --bg: #04120c;
+    --card: #081711;
+    --card2: #0c2118;
+    --line: #173527;
+    --txt: #eaf7f0;
+    --muted: #8fb5a3;
+    --green: #3ce38a;
+    --green2: #19c463;
+    --blue: #4aa8ff;
+    --orange: #ffb020;
+    --danger: #ff5d6c;
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: #1d4634 #04120c; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--txt);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background:
+      radial-gradient(900px 520px at 50% -12%, rgba(35, 190, 120, .22), transparent 62%),
+      radial-gradient(700px 420px at 110% 105%, rgba(12, 95, 62, .35), transparent 65%),
+      linear-gradient(180deg, #051a11 0%, #03100b 100%);
+    background-attachment: fixed;
+    display: flex; justify-content: center;
+    padding: 22px 14px 90px;
+  }
+  .wrap { width: 100%; max-width: 560px; }
+
+  /* ---------- الهيدر ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .logo {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 22px; background: linear-gradient(135deg, #0f3d28, #0a2418); border: 1px solid var(--line);
+  }
+  .brand h1 { margin: 0; font-size: 26px; letter-spacing: .3px; }
+  .social { display: flex; gap: 10px; }
+  .social a {
+    width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+    text-decoration: none; font-size: 19px; border: 1px solid transparent;
+  }
+  .social .tg { background: linear-gradient(135deg, #1cc46a, #0e8f4c); }
+  .social .wa { background: linear-gradient(135deg, #17c9a0, #0a8f72); }
+
+  .sub { color: var(--muted); font-size: 14px; line-height: 1.9; margin: 10px 2px 18px; text-align: center; }
+
+  /* ---------- الكروت ---------- */
+  .card {
+    background: linear-gradient(180deg, rgba(12, 33, 24, .9), rgba(6, 18, 13, .95));
+    border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+    margin-bottom: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  .card-head { font-size: 15px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
+
+  .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+  .field + .field { border-top: 1px dashed #122a1f; }
+  .field label { font-size: 14px; color: var(--txt); white-space: nowrap; }
+  .field input[type=text], .field input[type=password], .field input[type=number] {
+    flex: 1; max-width: 62%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line);
+    background: #06130e; color: var(--txt); font-size: 15px; outline: none; text-align: left; direction: ltr;
+  }
+  .field input:focus { border-color: #2e7a55; box-shadow: 0 0 0 3px rgba(60, 227, 138, .12); }
+
+  /* ---------- الشرائح ---------- */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    flex: 1; min-width: 110px; padding: 11px 14px; border-radius: 12px; cursor: pointer;
+    background: #06130e; color: var(--muted); border: 1px solid var(--line);
+    font-size: 14px; font-weight: 600; font-family: inherit; transition: .15s;
+  }
+  .chip.active { color: #04120c; background: linear-gradient(135deg, var(--green), var(--green2)); border-color: transparent; }
+
+  /* ---------- كروت المواد ---------- */
+  .subjects { display: flex; flex-direction: column; gap: 10px; }
+  .subj {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    padding: 15px 16px; border-radius: 15px; cursor: pointer; font-family: inherit; font-size: 15px;
+    background: #06130e; color: var(--txt); border: 1px solid var(--line); transition: .15s;
+  }
+  .subj:hover { border-color: #26573f; }
+  .subj.active { border-color: var(--green); box-shadow: 0 0 0 3px rgba(60, 227, 138, .12), 0 0 24px rgba(60, 227, 138, .08); }
+  .subj .tick { color: var(--green); font-weight: 900; font-size: 17px; }
+
+  .check {
+    display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--txt);
+    padding: 12px 4px 4px; cursor: pointer; line-height: 1.7;
+  }
+  .check input { width: 19px; height: 19px; accent-color: var(--green); flex: none; }
+
+  /* ---------- الأزرار ---------- */
+  .cta {
+    width: 100%; margin-top: 14px; padding: 16px; border: 0; border-radius: 14px; cursor: pointer;
+    font-size: 17px; font-weight: 800; font-family: inherit; color: #04120c;
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    box-shadow: 0 10px 26px rgba(25, 196, 99, .28);
+  }
+  .cta:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .stopbtn {
+    width: 100%; margin-top: 10px; padding: 13px; border-radius: 14px; cursor: pointer;
+    font-size: 15px; font-weight: 700; font-family: inherit; color: #fff;
+    background: linear-gradient(135deg, #ff5d6c, #d9435a); border: 0;
+  }
+  .stopbtn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ---------- الحالة والسجل ---------- */
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; background: #06130e; border: 1px solid var(--line); margin-bottom: 12px;
+  }
+  .badge.running { color: #ffd166; border-color: #5a4a1f; }
+  .badge.done { color: var(--green); border-color: #1f5a40; }
+  .badge.error { color: var(--danger); border-color: #5a1f28; }
+  .badge.stopped { color: var(--orange); border-color: #5a3d1f; }
+
+  #log {
+    height: 300px; overflow-y: auto; background: #030c08; border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px; font-family: Consolas, "Courier New", monospace;
+    font-size: 13px; line-height: 1.9; white-space: pre-wrap; word-break: break-word;
+  }
+  #log .ln { border-bottom: 1px dashed #0c1d15; padding: 2px 0; }
+  #summary { margin-top: 12px; font-size: 14px; line-height: 2; color: var(--txt); }
+  #summary .ok { color: var(--green); }
+  #summary .bad { color: var(--danger); }
+
+  /* ---------- الزر العائم ---------- */
+  .fab {
+    position: fixed; bottom: 22px; right: 22px; width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 26px; text-decoration: none;
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    box-shadow: 0 12px 30px rgba(25, 196, 99, .35);
+  }
+
+  .hidden-select { display: none; }
+
+  /* ---------- شاشة التقدم البسيطة ---------- */
+  .progress-shell {
+    height: 12px; border-radius: 999px; background: #06130e;
+    border: 1px solid var(--line); overflow: hidden; margin-bottom: 14px;
+  }
+  .progress-bar {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--green2), var(--green));
+    transition: width .4s;
+  }
+  .steps {
+    display: flex; flex-direction: column; gap: 5px; font-size: 14px;
+    line-height: 1.9; max-height: 220px; overflow-y: auto; margin-bottom: 6px;
+  }
+  details.tech summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 8px 0; }
+
+  /* ---------- قائمة الحسابات ---------- */
+  .jobs { display: flex; flex-direction: column; gap: 8px; }
+  .job-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    background: #06130e; cursor: pointer; font-size: 14px;
+  }
+  .job-item.active { border-color: var(--green); box-shadow: 0 0 0 3px rgba(60, 227, 138, .1); }
+  .job-item .meta { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .job-item .st { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .st.running { color: #ffd166; } .st.done { color: var(--green); }
+  .st.error { color: var(--danger); } .st.stopped { color: var(--orange); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== هوية "ثانوي برو" ===== */
+:root {
+  --bg: #f3f6fd; --card: #ffffff; --card2: #f8faff; --line: #e6ebf5;
+  --txt: #10173a; --muted: #5b6478;
+  --green: #156c45; --green2: #1f8a47;
+  --acc: #f3a10f; --orange2: #e08e00; --peach: #feeed4; --gold: #94590c; --ring: #fff1cc;
+  --blue: #2563c9; --danger: #b42318; --dangerbg: #fdecea;
+  --shadow: 0 2px 4px rgba(16,23,58,.04), 0 14px 30px -18px rgba(16,23,58,.22);
+}
+body {
+  font-family: "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  color: var(--txt);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(#dfe5f1 1px, transparent 1px),
+    linear-gradient(90deg, #dfe5f1 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-attachment: scroll;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--gold); }
+.brand .logo {
+  background: linear-gradient(135deg, #ffd166, var(--acc));
+  border: 0; box-shadow: 0 8px 18px -8px rgba(243,161,15,.6);
+}
+.brand h1 { font-weight: 800; letter-spacing: 0; color: var(--txt); }
+.social .tg { background: linear-gradient(135deg, #35c3a3, #0e8f72); }
+.social .wa { background: linear-gradient(135deg, #43d17c, #1f8a47); }
+.sub { color: var(--muted); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 20px;
+}
+.card-head { color: var(--txt); font-weight: 700; }
+.field + .field { border-top: 1px dashed var(--line); }
+.field label { color: var(--muted); font-weight: 600; }
+.field input[type=text], .field input[type=password], .field input[type=number] {
+  background: var(--card2); border: 1px solid var(--line); color: var(--txt);
+  font-family: inherit;
+}
+.field input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(--ring); }
+.chip {
+  background: #fff; color: var(--muted); border: 1px solid var(--line);
+  font-family: inherit;
+}
+.chip.active {
+  color: #1b1300; background: linear-gradient(135deg, #ffc24d, var(--acc));
+  border-color: transparent; box-shadow: 0 8px 18px -10px rgba(243,161,15,.7);
+}
+.subj {
+  background: #fff; color: var(--txt); border: 1px solid var(--line);
+  font-family: inherit;
+}
+.subj:hover { border-color: #f3d9a6; }
+.subj.active {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, #fffaf0, var(--peach));
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.subj .tick { color: var(--green2); }
+.check { color: var(--txt); }
+.check input { accent-color: var(--acc); }
+.cta {
+  color: #1b1300;
+  background: linear-gradient(135deg, #ffc24d, var(--acc));
+  box-shadow: 0 12px 24px -10px rgba(243,161,15,.65);
+}
+.cta:disabled { opacity: .5; box-shadow: none; }
+.stopbtn {
+  background: var(--dangerbg); color: var(--danger);
+  border: 1px solid #f6c9c4;
+}
+.badge {
+  background: #fff; border: 1px solid var(--line); color: var(--muted);
+}
+.badge.running { color: var(--gold); border-color: #f0d9a8; background: #fffaf0; }
+.badge.done { color: var(--green); border-color: #bfe3cf; background: #e9f7ef; }
+.badge.error { color: var(--danger); border-color: #f6c9c4; background: var(--dangerbg); }
+.badge.stopped { color: var(--gold); border-color: #f0d9a8; background: #fff4e2; }
+.progress-shell { background: #e9eefb; border: 1px solid var(--line); }
+.progress-bar { background: linear-gradient(90deg, var(--acc), var(--green2)); }
+.steps { color: var(--txt); }
+details.tech summary { color: var(--muted); }
+#log {
+  background: #0f172a; border: 1px solid #1e293b; color: #dbe4ff;
+  border-radius: 14px;
+}
+#log .ln { border-bottom: 1px dashed #1e293b; }
+#summary { color: var(--txt); }
+#summary .ok { color: var(--green2); }
+#summary .bad { color: var(--danger); }
+.fab {
+  background: linear-gradient(135deg, #ffc24d, var(--acc));
+  box-shadow: 0 12px 26px -10px rgba(243,161,15,.7);
+}
+.job-item {
+  background: #fff; border: 1px solid var(--line); color: var(--txt);
+}
+.job-item.active { border-color: var(--acc); box-shadow: 0 0 0 3px var(--ring); background: #fffaf0; }
+.job-item .meta { color: var(--muted); }
+.job-item .st { border: 1px solid var(--line); color: var(--muted); background: #f8faff; }
+.st.running { color: var(--gold); background: #fffaf0; border-color: #f0d9a8; }
+.st.done { color: var(--green); background: #e9f7ef; border-color: #bfe3cf; }
+.st.error { color: var(--danger); background: var(--dangerbg); border-color: #f6c9c4; }
+.st.stopped { color: var(--gold); background: #fff4e2; border-color: #f0d9a8; }
+#buyCard { border-color: #f0d9a8 !important; background: linear-gradient(180deg, #fffaf0, var(--peach)) !important; }
+
+/* ---- تمدد العرض على الشاشات الكبيرة (شكل موقع مش موبايل) ---- */
+.wrap { max-width: 1060px; }
+@media (min-width: 760px) {
+  body { padding: 34px 24px 90px; }
+  .card { padding: 24px 26px; }
+  .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  #log { height: 380px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🎯</div>
+      <h1>حل المنصة</h1>
+    </div>
+    <div class="social">
+      <a class="tg" href="https://t.me/Vov_Dz" target="_blank" title="تليجرام">✈️</a>
+      <a class="wa" href="https://wa.me/" target="_blank" title="واتساب">💬</a>
+    </div>
+  </div>
+
+  <p class="sub">حل تلقائي للمنصة — اختار الصف والمادة وابدأ، والنتيجة والسجل بيظهروا هنا لحظة بلحظة.</p>
+
+  <div class="card">
+    <div class="card-head">🔐 بيانات الحساب</div>
+    <div class="field">
+      <label for="sid">كود الطالب</label>
+      <input id="sid" type="text" placeholder="مثال: 1234567890" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="pwd">كلمة المرور</label>
+      <input id="pwd" type="password" placeholder="••••••••">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">🎓 الصف والشعبة</div>
+    <select id="grade" class="hidden-select">
+      <option value="first">أولى ثانوي</option>
+      <option value="second">ثانية بكالوريا</option>
+    </select>
+    <select id="lang" class="hidden-select">
+      <option value="ar">عربي</option>
+      <option value="en">إنجليزي</option>
+    </select>
+    <div class="chips" style="margin-bottom:10px">
+      <button type="button" class="chip active" data-target="grade" data-value="first">أولى ثانوي</button>
+      <button type="button" class="chip" data-target="grade" data-value="second">ثانية بكالوريا</button>
+    </div>
+    <div class="chips">
+      <button type="button" class="chip active" data-target="lang" data-value="ar">عربي</button>
+      <button type="button" class="chip" data-target="lang" data-value="en">إنجليزي (لغات)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">📚 المادة</div>
+    <select id="platform" class="hidden-select"></select>
+    <div id="platformCards" class="subjects"></div>
+    <button id="btnStart" class="cta" style="margin-top:16px">🚀 حل كامل + ملء الواجهة</button>
+    <div style="color:var(--muted); font-size:12px; margin-top:8px; text-align:center;">
+      بضغطة واحدة: حل كل الفصول، استكمال الألماس الناقص، وتعبئة إجابات الدروس الحقيقية في الواجهة.
+    </div>
+    <div style="color:var(--muted); font-size:12px; margin-top:4px; text-align:center;">
+      🎁 فرصة واحدة مجانية لكل زائر — بتتحسب فقط لو الحل نجح فعلاً.
+    </div>
+    <div id="meLine" style="font-size:13px; margin-top:8px; text-align:center; color:var(--txt); font-weight:600;"></div>
+    <button id="btnStop" class="stopbtn" disabled>⏹️ إيقاف</button>
+  </div>
+
+  <div class="card" id="buyCard" style="display:none; border-color:#5a4a1f;">
+    <div style="font-size:16px; font-weight:700; margin-bottom:6px;">🎫 انتهت فرصتك المجانية</div>
+    <div style="color:var(--muted); font-size:14px; line-height:2;">
+      لو عايز تشتري محاولات إضافية كلم المالك:
+      <a id="buyLink" href="https://t.me/Vov_Dz" target="_blank" style="color:var(--green); font-weight:700;">@Vov_Dz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">🎟️ عندك كود تفعيل؟</div>
+    <div class="field">
+      <label for="code">الكود</label>
+      <input id="code" type="text" placeholder="TP-XXXX-XXXX" autocomplete="off">
+    </div>
+    <button id="btnRedeem" class="stopbtn" style="background: linear-gradient(135deg, #43d17c, #1f8a47); color: #fff;">استرداد الكود</button>
+    <div id="redeemMsg" style="font-size:13px; margin-top:8px;"></div>
+  </div>
+
+  <div class="card" id="ownerCard" style="display:none">
+    <div class="card-head">👑 لوحة المالك</div>
+    <div class="field">
+      <label for="codeCredits">عدد المحاولات للكود</label>
+      <input id="codeCredits" type="number" min="1" value="5">
+    </div>
+    <button id="btnCreateCode" class="cta" style="margin-top:10px">🎫 إنشاء كود</button>
+    <div id="codeResult" style="font-size:14px; margin-top:10px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">🖥️ الحسابات (قيد التشغيل والسابقة)</div>
+    <div id="jobsList" class="jobs"><div style="color:var(--muted); font-size:13px;">مفيش حسابات لسه</div></div>
+  </div>
+
+  <div class="card">
+    <div class="badge" id="badge">جاهز</div>
+    <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="steps" class="steps"><div>منتظر تشغيل حساب...</div></div>
+    <details class="tech">
+      <summary>عرض السجل الفني</summary>
+      <div id="log"><div class="ln">في انتظار البدء...</div></div>
+    </details>
+    <div id="summary"></div>
+  </div>
+
+</div>
+
+<a class="fab" href="https://t.me/Vov_Dz" target="_blank" title="تواصل معنا">✈️</a>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const API_BASE = window.SOLVE_API || '';  // تقدر تحدد سيرفر الويب من برا: window.SOLVE_API
+let selectedJob = null;
+const jobCache = {};      // id -> تفاصيل المهمة
+let jobsSnapshot = [];    // آخر قائمة حسابات من السيرفر
+let meState = {chance_used: false, owner: false};
+let meCheckedForJob = null;
+
+async function refreshMe() {
+  try {
+    const r = await fetch(API_BASE + '/api/me');
+    const me = await r.json();
+    meState = me;
+    const used = !!me.chance_used;
+    $('buyCard').style.display = used ? 'block' : 'none';
+    $('ownerCard').style.display = me.owner ? 'block' : 'none';
+    if (used) $('btnStart').disabled = true;
+    if (me.contact_url) $('buyLink').href = me.contact_url;
+    let line = '';
+    if (me.owner) {
+      line = '👑 مالك — من غير حدود';
+    } else {
+      const bits = [];
+      if (me.free_available) bits.push('🎁 الفرصة المجانية متاحة');
+      if (me.credits) bits.push('🎟️ ' + me.credits + ' محاولة');
+      if (!bits.length) bits.push('🎫 انتهت محاولاتك — اشترِ كود من المالك');
+      line = bits.join(' + ');
+    }
+    $('meLine').textContent = line;
+  } catch (e) { /* ignore */ }
+}
+
+async function redeem() {
+  const code = $('code').value.trim();
+  const box = $('redeemMsg');
+  if (!code) { box.textContent = 'اكتب الكود الأول.'; return; }
+  try {
+    const r = await fetch(API_BASE + '/api/redeem', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({code}),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'الكود غير صالح');
+    box.innerHTML = '<span style="color:var(--green2); font-weight:700">✅ تم تفعيل ' +
+      data.added + ' محاولة — رصيدك ' + data.credits + '</span>';
+    $('code').value = '';
+    await refreshMe();
+  } catch (e) {
+    box.innerHTML = '<span style="color:var(--danger); font-weight:700">❌ ' + escapeHtml(e.message) + '</span>';
+  }
+}
+
+async function createCode() {
+  const credits = parseInt($('codeCredits').value || '1', 10) || 1;
+  const box = $('codeResult');
+  try {
+    const r = await fetch(API_BASE + '/api/codes', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({credits}),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'خطأ');
+    box.innerHTML = '🎫 الكود: <b style="font-family:monospace; font-size:18px">' +
+      escapeHtml(data.code) + '</b><br><small>' + data.credits + ' محاولة</small>';
+  } catch (e) {
+    box.innerHTML = '<span style="color:var(--danger); font-weight:700">❌ ' + escapeHtml(e.message) + '</span>';
+  }
+}
+
+const SUBJECTS = {
+  ar: [
+    {v: 'js',     t: '☕ JavaScript'},
+    {v: 'python', t: '🐍 Python'},
+    {v: 'spx',    t: '💼 الثقافة المالية'},
+  ],
+  en: [
+    {v: 'js_en', t: '☕ JavaScript (إنجليزي)'},
+    {v: 'py_en', t: '🐍 Python (إنجليزي)'},
+    {v: 'spx_en', t: '💼 الثقافة المالية (إنجليزي)'},
+  ],
+};
+
+function refreshSubjects() {
+  const grade = $('grade').value;
+  const lang = $('lang').value;
+  const sel = $('platform');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  const list = [...SUBJECTS[lang]];
+  if (grade === 'second') {
+    list.push({v: lang === 'en' ? 'all_en' : 'all', t: '🏆 كلهم — ثانية كاملة'});
+  }
+  for (const item of list) {
+    const opt = document.createElement('option');
+    opt.value = item.v; opt.textContent = item.t;
+    sel.appendChild(opt);
+  }
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  renderPlatformCards();
+}
+
+function renderPlatformCards() {
+  const sel = $('platform');
+  const box = $('platformCards');
+  box.innerHTML = '';
+  [...sel.options].forEach((opt) => {
+    const on = opt.value === sel.value;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'subj' + (on ? ' active' : '');
+    card.dataset.value = opt.value;
+    card.innerHTML = '<span>' + opt.textContent + '</span><span class="tick">' + (on ? '✓' : '') + '</span>';
+    card.addEventListener('click', () => {
+      sel.value = opt.value;
+      box.querySelectorAll('.subj').forEach(c => {
+        const active = c.dataset.value === sel.value;
+        c.classList.toggle('active', active);
+        c.querySelector('.tick').textContent = active ? '✓' : '';
+      });
+    });
+    box.appendChild(card);
+  });
+}
+
+function setBadge(text, cls) {
+  const b = $('badge');
+  b.textContent = text;
+  b.className = 'badge' + (cls ? ' ' + cls : '');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function appendLog(lines) {
+  const box = $('log');
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  box.innerHTML = lines.length
+    ? lines.map(l => '<div class="ln">' + escapeHtml(l) + '</div>').join('')
+    : '<div class="ln">في انتظار البدء...</div>';
+  if (atBottom) box.scrollTop = box.scrollHeight;
+}
+
+function summaryLines(r) {
+  if (r.error) return ['<span class="bad">❌ ' + escapeHtml(r.error) + '</span>'];
+  const parts = [];
+  if (r.ok) parts.push('<span class="ok">✅ اكتمل الحل بنجاح</span>');
+  else parts.push('<span class="bad">⚠️ لم يكتمل كل شيء</span>');
+  if (r.planned !== undefined) parts.push('📚 المخطط: <b>' + r.planned + '</b>');
+  if (r.completed_before !== undefined) parts.push('✅ مكتمل سابقاً: <b>' + r.completed_before + '</b>');
+  if (r.solved_now !== undefined) parts.push('🔥 في هذه الجلسة: <b>' + r.solved_now + '</b>');
+  if (r.locked) parts.push('🔒 مقفول: <b>' + r.locked + '</b>');
+  if (r.failed) parts.push('❌ فشل: <b>' + r.failed + '</b>');
+  if (r.partial !== undefined) parts.push('🧩 try_partial: <b>' + r.partial + '</b>');
+  if (r.demo !== undefined) parts.push('🎬 try_demo: <b>' + r.demo + '</b>');
+  if (r.try !== undefined) parts.push('✏️ try: <b>' + r.try + '</b>');
+  if (r.ui_ok !== undefined)
+    parts.push('🖌️ واجهة: <b>' + r.ui_ok + '</b> إجابة مقبولة' +
+      (r.ui_failed ? ' — <span class="bad">' + r.ui_failed + ' مرفوضة</span>' : ''));
+  if (r.witness && (r.witness.completed !== undefined))
+    parts.push('🏅 تحقق المنصة: <b>' + (r.witness.completed || 0) + '/' + (r.witness.total || 0) + '</b> فصل — ' + (r.witness.diamonds || 0) + ' ماسة');
+  if (r.elapsed !== undefined) parts.push('⏱️ المدة: <b>' + r.elapsed + '</b> ثانية');
+  return parts;
+}
+
+function renderSummary(j) {
+  const box = $('summary');
+  if (!j.result) { box.innerHTML = ''; return; }
+  const r = j.result;
+  if (Array.isArray(r.items)) {
+    box.innerHTML = r.items.map(it =>
+      '<div style="margin-bottom:10px"><b>📘 ' + escapeHtml(it.platform) + '</b><br>' +
+      summaryLines(it).join('<br>') + '</div>'
+    ).join('');
+    return;
+  }
+  box.innerHTML = summaryLines(r).join('<br>');
+}
+
+async function start() {
+  const body = {
+    platform: $('platform').value,
+    student_id: $('sid').value.trim(),
+    password: $('pwd').value,
+  };
+  $('btnStart').disabled = true;
+  try {
+    const r = await fetch(API_BASE + '/api/solve', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'خطأ في الإرسال');
+    selectedJob = data.job_id;
+    $('summary').innerHTML = '';
+    $('progressBar').style.width = '0%';
+    $('steps').innerHTML = '<div>بدأ التشغيل...</div>';
+    appendLog([]);
+    await tick();
+  } catch (e) {
+    setBadge('خطأ', 'error');
+    $('summary').innerHTML = '<span class="bad">❌ ' + escapeHtml(e.message) + '</span>';
+    refreshMe();
+  } finally {
+    $('btnStart').disabled = false;
+  }
+}
+
+function jobStatusText(s) {
+  return ({running: '⏳ شغال', done: '✅ خلص', error: '❌ خطأ', stopped: '⏹️ اتوقف'})[s] || s;
+}
+
+function renderJobs() {
+  const box = $('jobsList');
+  if (!jobsSnapshot.length) {
+    box.innerHTML = '<div style="color:var(--muted); font-size:13px;">مفيش حسابات لسه</div>';
+    return;
+  }
+  box.innerHTML = jobsSnapshot.map(j =>
+    '<div class="job-item ' + (j.id === selectedJob ? 'active' : '') + '" data-id="' + j.id + '">' +
+      '<div><div>👤 ' + escapeHtml(j.account || '') + '</div>' +
+      '<div class="meta">' + escapeHtml(j.platform || '') + ' · ' +
+      (j.mode === 'fill_ui' ? 'ملء UI' : 'حل') + ' · ' + escapeHtml(j.started || '') + '</div></div>' +
+      '<span class="st ' + j.status + '">' + jobStatusText(j.status) + '</span>' +
+    '</div>'
+  ).join('');
+  box.querySelectorAll('.job-item').forEach(el => {
+    el.addEventListener('click', () => {
+      selectedJob = el.dataset.id;
+      renderJobs();
+      renderSelected();
+    });
+  });
+}
+
+function renderSelected() {
+  const j = jobCache[selectedJob];
+  if (!j) return;
+  appendLog(j.log || []);
+  $('progressBar').style.width = Math.min(100, Math.max(0, j.percent || 0)) + '%';
+  const steps = j.steps || [];
+  const stepsBox = $('steps');
+  stepsBox.innerHTML = steps.length
+    ? steps.slice(-30).map(s => '<div>' + escapeHtml(s) + '</div>').join('')
+    : '<div>منتظر تشغيل حساب...</div>';
+  stepsBox.scrollTop = stepsBox.scrollHeight;
+  if (j.status === 'running') setBadge('⏳ جاري الحل... (' + j.platform + ')', 'running');
+  else if (j.status === 'done') setBadge('✅ انتهى', 'done');
+  else if (j.status === 'stopped') setBadge('⏹️ تم الإيقاف', 'stopped');
+  else setBadge('❌ خطأ', 'error');
+  renderSummary(j);
+  $('btnStop').disabled = j.status !== 'running';
+  if (j.status !== 'running' && meCheckedForJob !== selectedJob) {
+    meCheckedForJob = selectedJob;
+    refreshMe();
+  }
+}
+
+async function tick() {
+  try {
+    const r = await fetch(API_BASE + '/api/jobs');
+    const data = await r.json();
+    jobsSnapshot = data.jobs || [];
+    if (!selectedJob && jobsSnapshot.length) selectedJob = jobsSnapshot[0].id;
+    renderJobs();
+    if (selectedJob) {
+      const r2 = await fetch(API_BASE + '/api/jobs/' + selectedJob);
+      jobCache[selectedJob] = await r2.json();
+      renderSelected();
+    }
+  } catch (e) { /* نحاول في الدورة الجاية */ }
+}
+
+async function stop() {
+  if (!selectedJob) return;
+  $('btnStop').disabled = true;
+  try { await fetch(API_BASE + '/api/jobs/' + selectedJob + '/stop', {method: 'POST'}); } catch (e) {}
+}
+
+document.querySelectorAll('.chip').forEach(ch => {
+  ch.addEventListener('click', () => {
+    const target = $(ch.dataset.target);
+    target.value = ch.dataset.value;
+    target.dispatchEvent(new Event('change'));
+    ch.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === ch));
+  });
+});
+
+$('btnStart').addEventListener('click', start);
+$('btnStop').addEventListener('click', stop);
+$('btnRedeem').addEventListener('click', redeem);
+$('btnCreateCode').addEventListener('click', createCode);
+$('grade').addEventListener('change', refreshSubjects);
+$('lang').addEventListener('change', refreshSubjects);
+refreshSubjects();
+setInterval(tick, 1500);
+tick();
+refreshMe();
+</script>
+</body>
+</html>

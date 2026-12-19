@@ -1,0 +1,1459 @@
+{
+ "9000203017": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "+",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "+",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000203023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "(250*2)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000204005": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "+ (250*3) +",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000204009": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "+ (320*1) +",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000204011": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "\" + (320*2) + \"",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000301037": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(fish);",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000301045": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(\"fish\");",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000401009": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "+ (200 + 150) +",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000502037": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "80;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000503008": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "if (science == 100)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000503016": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "{console.log(\"Increased allowance!\");}",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000601029": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "else {console.log(\"Weeding the garden\");}",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000601032": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "else {console.log(\"No reward\");}",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000602011": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "if (egg == 0)",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "else",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000603040": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "word >= 70",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000604020": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "height > 130",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000604027": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "height < 80",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000703017": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "else if (egg <= 3){console.log(\"I'm almost out of eggs\");} ",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000801021": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "if (test <= 50){console.log(\"Homework\");}",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000901023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "numberOfPeople >= 2 && fee >= 3000",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9000901032": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "numberOfPeople >= 2 && fee >= 3000",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001003006": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "(let count = 0; count < 10; count = count + 1 )",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001004004": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let count = 0; count < 10; count = count +1",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001004013": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let count = 0; count < 10; count ++",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001201035": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "9.8",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "10.3",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "9.2",
+     "name": "fitbBlock3"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001204034": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let result = total / 3;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001204041": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "return result;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001204047": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(split3(2800));",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001205011": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "function split5(total)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001205020": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let result = total /5",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001205024": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "return result",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001205029": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(split5(12500));",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001205038": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "function calc5(num)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001301028": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(sum(10 ,20));",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001303029": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "Math.random() >= 0.5",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001304017": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "Math.random() * 10",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001304022": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "Math.floor",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001501005": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let fee = 1000;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001501016": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let fee = \"1000 codycoins\";",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001504021": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "1 === 1",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001602018": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(tempList[2]);",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001602021": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(tempList[5]);",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001602024": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(tempList)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001603039": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "total / 7",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001604021": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(total / 6);",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001605004": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "30,28,29",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001605010": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(tempList.length);",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001605027": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(tempList.length);",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001701057": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "tempList.length",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9001802009": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<h1>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</h1>",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001802024": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<h3>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</h3>",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "<h6>",
+     "name": "fitbBlock3"
+    },
+    {
+     "code": "</h6>",
+     "name": "fitbBlock4"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001802045": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<br>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "<br>",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001804018": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<img>",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001804037": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<br>",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001804060": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "alt=\"Rice with spicy sauce\"",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "alt=\"Japanese rice omelette with ketchup\"",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001805002": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<h1>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</h1>",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "<p>",
+     "name": "fitbBlock3"
+    },
+    {
+     "code": "<br>",
+     "name": "fitbBlock4"
+    },
+    {
+     "code": "</p>",
+     "name": "fitbBlock5"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001805016": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<!--",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "-->",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001901042": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "background-color:yellow;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9001901046": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "background-color:orange;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9001902025": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "900",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9001903022": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "class=\"sea\"",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "class=\"mountains\"",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001903027": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": ".sea",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": ".mountains",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9001903032": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "class=\"apple\"",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "class=\"watermelon\"",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9001904013": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "/*",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "*/",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9001904015": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<!--",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "-->",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9002102010": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "score >= 80",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002102012": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "score <= 40",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002102021": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "numberOfPeople >= 3 && total == 3333",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002102024": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "numberOfPeople >= 10 || total >= 12000",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002201019": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "for ( let i = 0; i < 3; i++ ) ",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002201023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "for ( let i = 0; i < 3; i++ )",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002301031": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(divide6(72));",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002304023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": " console.log(sum(50, 100));",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002502022": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let i = 1; i <= 4; i++",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002603021": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "14",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "14",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002603034": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let i = 0; i < tempList.length; i++",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "tempList.length",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002701035": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "tempList.length",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "tempList.length",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002801035": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "degreeList.length",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002903018": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let shop = \"OPEN\";",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "shop == \"OPEN\"",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9002903031": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "else {",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "console.log(\"Let's buy apple and go for a picnic\");",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "}",
+     "name": "fitbBlock3"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003101028": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "console.log(sum(39.5, 60.5));",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003102011": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "backstroke",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "backstroke",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "58.5",
+     "name": "fitbBlock3"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003103020": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "Math.min(158.5, 160, 160.5)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003103026": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "Math.min(teamRed, teamBlue, teamGreen)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003201026": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let day of volunteerList",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003301033": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "Math.min(teamRed, teamBlue, teamGreen)",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003301042": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let day of volunteerList",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003402029": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<span>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</span>",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9003402039": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "class=\"sea\"",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "class=\"mountain\"",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9003502023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "background-color: aqua;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9003504025": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "10px",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9003504029": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "blue",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9003702038": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "switch",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "case",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "break",
+     "name": "fitbBlock3"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003702042": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "default",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "break",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003703023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "switch",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "day",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "case",
+     "name": "fitbBlock3"
+    },
+    {
+     "code": "break",
+     "name": "fitbBlock4"
+    },
+    {
+     "code": "case",
+     "name": "fitbBlock5"
+    },
+    {
+     "code": "break",
+     "name": "fitbBlock6"
+    },
+    {
+     "code": "default",
+     "name": "fitbBlock7"
+    },
+    {
+     "code": "break",
+     "name": "fitbBlock8"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003801012": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "cookies / 3",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9003801027": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "snacks % 6",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004001017": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004001019": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "const",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004002023": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "const day = 7;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004002026": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let day = 30;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004002029": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "const myBirthday = \"September 1st\";\n",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004102028": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "while",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "money > comics",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004201011": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "let",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004201013": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "const day = 7;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "javascript"
+  }
+ },
+ "9004301056": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "150",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9004302042": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "#a260bf",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9004303026": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "opacity: 0.3;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9004303028": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "opacity: 0;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9004303034": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "  opacity: 0.5;",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "css"
+  }
+ },
+ "9004401037": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<header>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</header>",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9004403022": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<div>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</div>",
+     "name": "fitbBlock2"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9004403024": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "class=\"main\"",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9004403040": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "alt=\"Donut image\"",
+     "name": "fitbBlock1"
+    }
+   ],
+   "lang": "html"
+  }
+ },
+ "9004501030": {
+  "try_partial": {
+   "answers": [
+    {
+     "code": "<header>",
+     "name": "fitbBlock1"
+    },
+    {
+     "code": "</header>",
+     "name": "fitbBlock2"
+    },
+    {
+     "code": "<div>",
+     "name": "fitbBlock3"
+    },
+    {
+     "code": "</div>",
+     "name": "fitbBlock4"
+    },
+    {
+     "code": "<footer>",
+     "name": "fitbBlock5"
+    },
+    {
+     "code": "</footer>",
+     "name": "fitbBlock6"
+    }
+   ],
+   "lang": "html"
+  }
+ }
+}
